@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrar Empresa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#071225;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.phone{
+width:100%;
+max-width:700px;
+background:#f4f4f4;
+border-radius:35px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.header{
+background:#2453ff;
+padding:35px 25px;
+color:white;
+position:relative;
+}
+
+.regresar{
+position:absolute;
+left:20px;
+top:20px;
+color:white;
+text-decoration:none;
+font-size:28px;
+}
+
+.header h1{
+text-align:center;
+font-size:34px;
+margin-top:10px;
+}
+
+.header p{
+text-align:center;
+margin-top:8px;
+font-size:14px;
+opacity:.9;
+}
+
+.formulario{
+padding:30px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+}
+
+.campo label{
+margin-bottom:8px;
+font-weight:600;
+color:#222;
+}
+
+.campo input{
+padding:14px;
+border:none;
+border-radius:16px;
+outline:none;
+background:white;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+font-size:14px;
+}
+
+.campo input:focus{
+border:2px solid #2453ff;
+}
+
+.botones{
+padding:0 30px 30px 30px;
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+border:none;
+border-radius:16px;
+padding:16px 24px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+text-decoration:none;
+}
+
+.guardar{
+background:#2453ff;
+color:white;
+}
+
+.revisar{
+background:#00b39f;
+color:white;
+}
+
+.mensaje{
+text-align:center;
+padding-bottom:25px;
+font-weight:600;
+font-size:15px;
+}
+
+@media(max-width:768px){
+
+.formulario{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="header">
+
+<a href="menu.html" class="regresar">⬅</a>
+
+<h1>Registrar Empresa</h1>
+<p>Conecta tu empresa con talento</p>
+
+</div>
+
+<form id="formEmpresa">
+
+<div class="formulario">
+
+<div class="campo">
+<label>Nombre Empresa</label>
+
+<input 
+type="text"
+id="nombre"
+placeholder="Solo letras"
+required
+>
+</div>
+
+<div class="campo">
+<label>Sector</label>
+
+<input 
+type="text"
+id="sector"
+required
+>
+</div>
+
+<div class="campo">
+<label>Dirección</label>
+
+<input 
+type="text"
+id="direccion"
+required
+>
+</div>
+
+<div class="campo">
+<label>Correo RH</label>
+
+<input 
+type="email"
+id="correo"
+required
+>
+</div>
+
+<div class="campo">
+<label>Teléfono RH</label>
+
+<input 
+type="text"
+id="telefono"
+maxlength="10"
+required
+>
+</div>
+
+<div class="campo">
+<label>Salario</label>
+
+<input 
+type="number"
+id="salario"
+required
+>
+</div>
+
+<div class="campo">
+<label>Puestos disponibles</label>
+
+<input 
+type="text"
+id="puestos"
+required
+>
+</div>
+
+<div class="campo">
+<label>Rutas transporte</label>
+
+<input 
+type="text"
+id="rutas"
+required
+>
+</div>
+
+</div>
+
+<div class="botones">
+
+<button type="submit" class="btn guardar">
+Registrar Empresa
+</button>
+
+<a href="empresas.html" class="btn revisar">
+Ver Empresas
+</a>
+
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+</form>
+
+</div>
+
+<script>
+
+const formulario = document.getElementById("formEmpresa");
+const mensaje = document.getElementById("mensaje");
+
+formulario.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const nombre = document.getElementById("nombre").value.trim();
+const correo = document.getElementById("correo").value.trim();
+const telefono = document.getElementById("telefono").value.trim();
+
+const regexNombre = /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/;
+
+if(!regexNombre.test(nombre)){
+
+mensaje.style.color = "red";
+mensaje.innerHTML = "El nombre solo debe contener letras.";
+return;
+
+}
+
+if(!correo.includes("@")){
+
+mensaje.style.color = "red";
+mensaje.innerHTML = "Correo inválido.";
+return;
+
+}
+
+const regexTelefono = /^[0-9]{10}$/;
+
+if(!regexTelefono.test(telefono)){
+
+mensaje.style.color = "red";
+mensaje.innerHTML = "El teléfono debe tener 10 números.";
+return;
+
+}
+
+/* GUARDAR */
+
+let empresas = JSON.parse(localStorage.getItem("empresas")) || [];
+
+const nuevaEmpresa = {
+
+nombre: document.getElementById("nombre").value,
+sector: document.getElementById("sector").value,
+direccion: document.getElementById("direccion").value,
+correo: document.getElementById("correo").value,
+telefono: document.getElementById("telefono").value,
+salario: document.getElementById("salario").value,
+puestos: document.getElementById("puestos").value,
+rutas: document.getElementById("rutas").value
+
+};
+
+empresas.push(nuevaEmpresa);
+
+localStorage.setItem("empresas", JSON.stringify(empresas));
+
+mensaje.style.color = "#00b39f";
+mensaje.innerHTML = "Empresa registrada correctamente.";
+
+formulario.reset();
+
+});
+
+</script>
+
+</body>
+</html>

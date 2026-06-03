@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Empresa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#071225;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.phone{
+width:100%;
+max-width:500px;
+background:#f4f4f4;
+border-radius:35px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.header{
+background:#2453ff;
+padding:35px 25px;
+color:white;
+position:relative;
+}
+
+.regresar{
+position:absolute;
+left:20px;
+top:20px;
+color:white;
+text-decoration:none;
+font-size:28px;
+}
+
+.header h1{
+text-align:center;
+font-size:34px;
+margin-top:10px;
+}
+
+.header p{
+text-align:center;
+margin-top:8px;
+font-size:14px;
+opacity:.9;
+}
+
+.formulario{
+padding:35px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+}
+
+.campo label{
+margin-bottom:8px;
+font-weight:600;
+}
+
+.campo input{
+padding:15px;
+border:none;
+border-radius:16px;
+background:white;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+outline:none;
+}
+
+.btn{
+border:none;
+border-radius:16px;
+padding:16px;
+background:#2453ff;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.mensaje{
+text-align:center;
+padding-bottom:20px;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="header">
+
+<a href="menu.html" class="regresar">⬅</a>
+
+<h1>Login Empresa</h1>
+<p>Ingresa con los datos registrados</p>
+
+</div>
+
+<form id="loginEmpresa">
+
+<div class="formulario">
+
+<div class="campo">
+<label>Nombre Empresa</label>
+
+<input 
+type="text"
+id="nombre"
+required
+>
+</div>
+
+<div class="campo">
+<label>Correo RH</label>
+
+<input 
+type="email"
+id="correo"
+required
+>
+</div>
+
+<div class="campo">
+<label>Teléfono RH</label>
+
+<input 
+type="text"
+id="telefono"
+maxlength="10"
+required
+>
+</div>
+
+<button type="submit" class="btn">
+Ingresar
+</button>
+
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+</form>
+
+</div>
+
+<script>
+
+const empresas = [
+
+{
+nombre:"Reconecta",
+correo:"empresa@gmail.com",
+telefono:"8123456789"
+}
+
+];
+
+const loginEmpresa = document.getElementById("loginEmpresa");
+const mensaje = document.getElementById("mensaje");
+
+loginEmpresa.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const nombre = document.getElementById("nombre").value.trim();
+const correo = document.getElementById("correo").value.trim();
+const telefono = document.getElementById("telefono").value.trim();
+
+const empresaEncontrada = empresas.find(empresa =>
+
+empresa.nombre === nombre &&
+empresa.correo === correo &&
+empresa.telefono === telefono
+
+);
+
+if(empresaEncontrada){
+
+mensaje.style.color = "#2453ff";
+mensaje.innerHTML = "Inicio de sesión correcto.";
+
+localStorage.setItem("empresaLogeada","true");
+
+setTimeout(() => {
+
+window.location.href = "index.html";
+
+},1500);
+
+}else{
+
+mensaje.style.color = "red";
+mensaje.innerHTML = "Datos incorrectos.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reconecta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#071225;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.phone{
+    width:100%;
+    max-width:420px;
+    background:#f4f4f4;
+    border-radius:35px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    position:relative;
+}
+
+/* HEADER */
+
+.header{
+    background:#2453ff;
+    padding:40px 20px;
+    text-align:center;
+    color:white;
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:20px;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:14px;
+    opacity:.9;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    padding:20px;
+}
+
+.card-link{
+    text-decoration:none;
+    color:inherit;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    margin-bottom:15px;
+}
+
+.blue{ background:#2d6cff; }
+.green{ background:#00b39f; }
+.orange{ background:#ff6a00; }
+.yellow{ background:#dca100; }
+
+.card h3{
+    font-size:18px;
+    margin-bottom:6px;
+    color:#111;
+}
+
+.card p{
+    font-size:13px;
+    color:#666;
+}
+
+/* SECTIONS */
+
+.section{
+    margin:20px;
+    border-radius:25px;
+    padding:25px;
+    color:white;
+}
+
+.section.business{
+    background:#2453ff;
+}
+
+.section.candidate{
+    background:#008b83;
+}
+
+.section-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:15px;
+    background:white;
+}
+
+.section h2{
+    font-size:24px;
+}
+
+.section p{
+    font-size:14px;
+    opacity:.9;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:16px;
+    font-size:16px;
+    font-weight:600;
+    margin-top:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.02);
+}
+
+.btn-white{
+    background:white;
+    color:#2453ff;
+}
+
+.btn-outline{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+.btn-link{
+    text-decoration:none;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+    position:sticky;
+    bottom:0;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:15px 10px;
+    border-top:1px solid #ddd;
+}
+
+.nav-item{
+    text-align:center;
+    font-size:12px;
+    color:#666;
+    text-decoration:none;
+}
+
+.active{
+    color:#2453ff;
+    font-weight:600;
+}
+
+/* TABLET */
+
+@media(min-width:768px){
+
+    .phone{
+        max-width:700px;
+    }
+
+    .header h1{
+        font-size:42px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo"></div>
+
+        <h1>Reconecta</h1>
+        <p>Conectando talento en Monterrey</p>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="grid">
+
+        <!-- EMPRESAS -->
+        <a href="empresa.html" class="card-link">
+
+            <div class="card">
+
+                <div class="icon blue"></div>
+
+                <h3>Empresas</h3>
+                <p>Buscar en MTY</p>
+
+            </div>
+
+        </a>
+
+        <!-- CANDIDATOS -->
+        <a href="candidato_reg.html" class="card-link">
+
+            <div class="card">
+
+                <div class="icon green"></div>
+
+                <h3>Candidatos</h3>
+                <p>Ver perfiles</p>
+
+            </div>
+
+        </a>
+
+        <!-- UBICAR -->
+        <a href="ubicacion.html" class="card-link">
+
+            <div class="card">
+
+                <div class="icon orange"></div>
+
+                <h3>Ubicar</h3>
+                <p>Valle Oriente</p>
+
+            </div>
+
+        </a>
+
+        <!-- CONTACTAR -->
+        <a href="contacto.html" class="card-link">
+
+            <div class="card">
+
+                <div class="icon yellow"></div>
+
+                <h3>Contactar</h3>
+                <p>Directo</p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- EMPRESAS -->
+
+    <div class="section business">
+
+        <div class="section-top">
+
+            <div class="avatar"></div>
+
+            <div>
+
+                <h2>Para Empresas</h2>
+                <p>Encuentra talento en MTY</p>
+
+            </div>
+
+        </div>
+
+        <a href="empresa_reg.html" class="btn-link">
+
+            <button class="btn btn-white">
+                Registrar Empresa
+            </button>
+
+        </a>
+
+        <a href="login_empresa.html" class="btn-link">
+
+            <button class="btn btn-outline">
+                Iniciar Sesión
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- CANDIDATOS -->
+
+    <div class="section candidate">
+
+        <div class="section-top">
+
+            <div class="avatar"></div>
+
+            <div>
+
+                <h2>Para Candidatos</h2>
+                <p>Tu próximo empleo</p>
+
+            </div>
+
+        </div>
+
+        <a href="candidato_reg.html" class="btn-link">
+
+            <button class="btn btn-white" style="color:#008b83;">
+                Registrar Perfil
+            </button>
+
+        </a>
+
+        <a href="login_candidato.html" class="btn-link">
+
+            <button class="btn btn-outline">
+                Iniciar Sesión
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+
+    <div class="bottom-nav">
+
+        <a href="index.html" class="nav-item active">
+            Inicio
+        </a>
+
+        <a href="empresa_reg.html" class="nav-item">
+            Empresas
+        </a>
+
+        <a href="candidato_reg.html" class="nav-item">
+            Candidatos
+        </a>
+
+        <a href="chat.html" class="nav-item">
+            Chat
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
